@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Authentication elements
   const loginButton = document.getElementById("login-button");
+  const themeToggle = document.getElementById("theme-toggle");
   const userInfo = document.getElementById("user-info");
   const displayName = document.getElementById("display-name");
   const logoutButton = document.getElementById("logout-button");
@@ -43,6 +44,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Authentication state
   let currentUser = null;
+
+  function setDarkMode(enabled) {
+    document.documentElement.classList.toggle("dark-mode", enabled);
+    themeToggle.setAttribute("aria-pressed", String(enabled));
+    themeToggle.setAttribute(
+      "aria-label",
+      enabled ? "Switch to light mode" : "Switch to dark mode"
+    );
+    themeToggle.lastElementChild.textContent = enabled
+      ? "Light mode"
+      : "Dark mode";
+    themeToggle.firstElementChild.textContent = enabled ? "☀️" : "🌙";
+    localStorage.setItem("theme", enabled ? "dark" : "light");
+  }
+
+  setDarkMode(localStorage.getItem("theme") === "dark");
+  themeToggle.addEventListener("click", () => {
+    setDarkMode(!document.documentElement.classList.contains("dark-mode"));
+  });
 
   // Time range mappings for the dropdown
   const timeRanges = {
